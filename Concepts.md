@@ -1,6 +1,6 @@
 ### Tool
 
-Tools (one of the things that make up a [Path]()) are things like package managers, programs, and other things that are generally installed as-is for use during development (e.g. NodeJS, ImageMagick, GIMP). Tools are strictly installed before [Modules](), logically making all [Modules]() dependent upon each Tool. Tools are defined with:
+Tools (one of the things that make up a [Path](#path)) are things like package managers, programs, and other things that are generally installed as-is for use during development (e.g. NodeJS, ImageMagick, GIMP). Tools are strictly installed before [Module](#module)s, logically making all [Module](#module)s dependent upon each Tool. Tools are defined with:
 
 - Scripts (required)
   - `check`: Checks if the tool is already installed, skipping the installation step
@@ -12,7 +12,7 @@ Tools (one of the things that make up a [Path]()) are things like package manage
 
 ### Module
 
-Modules (one of the things that make up a [Path]()) are usually frameworks or templates that are meant to be extended, worked in, or otherwise used as a starting point to be edited (e.g. a Flask API, a React App, a Mongo database). Modules may take one of two forms: a [script](), or a [git repository](#git-module). Modules are defined with:
+Modules (one of the things that make up a [Path](#path)) are usually frameworks or templates that are meant to be extended, worked in, or otherwise used as a starting point to be edited (e.g. a Flask API, a React App, a Mongo database). Modules may take one of two forms: a [script](#script-module), or a [git repository](#git-module). Modules are defined with:
 
 - `dest` (required): Uses environment variable replacement
 - `source` (required): Takes either [`git` with a repository reference](#git-module) or [a `script` that may be multiline]
@@ -23,7 +23,7 @@ Modules (one of the things that make up a [Path]()) are usually frameworks or te
 - `depends_on`: (optional)
  - This allows Modules to be dependent on each other, as in the case where one Module relies on any number of others.
 - `init_options` (optional)
-  - This optional feature is a contract between the Module and the user, allowing for settings to be chosen while the [Path]() is being initialized. For example, a React Module might prompt the user to choose between TypeScript and JavaScript.
+  - This optional feature is a contract between the Module and the user, allowing for settings to be chosen while the [Path](#path) is being initialized. For example, a React Module might prompt the user to choose between TypeScript and JavaScript.
   - `env_name`: The name of the environment variable to save the value to
   - `prompt`: A string to use when prompting the user for input
   - `default`: The default value to use (promotes [opinionated Paths]())
@@ -31,13 +31,13 @@ Modules (one of the things that make up a [Path]()) are usually frameworks or te
 
 #### Git Module
 
-Commonly, Modules will be defined as a [template repository on GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository). This approach is ideal for reusing Modules across several different [Path]()s and allows [Path]() designers to get a better idea of the Module before using it. 
+Commonly, Modules will be defined as a [template repository on GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository). This approach is ideal for reusing Modules across several different [Path](#path)s and allows [Path](#path) designers to get a better idea of the Module before using it. 
 
 Git Modules are cloned to the working directory (INSIDE the local repo created by calling `startout-paths`) and then their `init` scripts are called once all Modules have been collected (in dependency order).
 
 #### Script Module
 
-Script Modules are used for very [Path]()-specific needs, since they are not as easy to share or maintain. Potential uses for Script Modules are setting up file structure or downloading scripts (see [security advisories]()). 
+Script Modules are used for very [Path](#path)-specific needs, since they are not as easy to share or maintain. Potential uses for Script Modules are setting up file structure or downloading scripts (see [security advisories]()). 
 
 Script Modules' source script is ran when they are "collected" (the step where a Git Module would be cloned), and then their `init` scripts are called once all Modules have been collected (in dependency order).
 
@@ -45,10 +45,10 @@ Script Modules' source script is ran when they are "collected" (the step where a
 
 Paths are composed of [Module](#module)s and [Tool](#tool)s. They are sometimes referred to as "hypertemplates," "platform templates," or similar language. A Path will nearly always exist as a GitHub repository, because it includes not only code but also CI/CD pipelines, environments, and project management tools.
 
-Though it is best practices for the static repository to resemble the end result of opening a Path, the Path's repository may not exactly reflect the end result. This is because the [Starterfile]() at its top-level has the big job of collecting and installing all of its [Tool](#tool)s and [Module](#module)s (in that order) when the Path is opened. Some file structure may be in place, though it is possible that there is some "pruning" (deleting directories/files that will be replaced by the Starterfile) that may happen.
+Though it is best practices for the static repository to resemble the end result of opening a Path, the Path's repository may not exactly reflect the end result. This is because the [Starterfile](#starterfile) at its top-level has the big job of collecting and installing all of its [Tool](#tool)s and [Module](#module)s (in that order) when the Path is opened. Some file structure may be in place, though it is possible that there is some "pruning" (deleting directories/files that will be replaced by the Starterfile) that may happen.
 
 > [!NOTE]
-> In order for the CLI to recognize a template repository as a Path, it should contain a `[Starterfile]().yaml` at the top-level and the [custom property](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization) "Golden-Paths" set to "Path" (case sensitive).
+> In order for the CLI to recognize a template repository as a Path, it should contain a `[Starterfile](#starterfile).yaml` at the top-level and the [custom property](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization) "Golden-Paths" set to "Path" (case sensitive).
 
 ### Starterfile
 
