@@ -54,4 +54,4 @@ Though it is best practices for the static repository to resemble the end result
 
 The Starterfile is the driving force when opening a [Path](#path). This YAML file is parsed and executes all the steps to collect and install each [Tool](#tool) and [Module](#module) defined by it. The Starterfile maintains dependency order of each [Tool](#tool) and [Module](#module), and makes sure that you're getting the latest version of each one when you open the Path.
 
-❌[Check out this page that details the structure and requirements of a Starterfile.]()
+[Check out this page that details the structure and requirements of a Starterfile.](Starterfile)
