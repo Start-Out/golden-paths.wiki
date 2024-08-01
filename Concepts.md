@@ -26,7 +26,7 @@ Modules (one of the things that make up a [Path](#path)) are usually frameworks 
   - This optional feature is a contract between the Module and the user, allowing for settings to be chosen while the [Path](#path) is being initialized. For example, a React Module might prompt the user to choose between TypeScript and JavaScript.
   - `env_name`: The name of the environment variable to save the value to
   - `prompt`: A string to use when prompting the user for input
-  - `default`: The default value to use (promotes ❌[opinionated Paths]())
+  - `default`: The default value to use (promotes [opinionated Paths](Home#opinionated-paths))
   - `type` (optional): If defined, will override the type of the default from its interpreted type (e.g. default=0, type=float)
 
 #### Git Module
