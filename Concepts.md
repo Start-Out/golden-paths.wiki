@@ -37,7 +37,7 @@ Git Modules are cloned to the working directory (INSIDE the local repo created b
 
 #### Script Module
 
-Script Modules are used for very [Path](#path)-specific needs, since they are not as easy to share or maintain. Potential uses for Script Modules are setting up file structure or downloading scripts (see [security advisories]()). 
+Script Modules are used for very [Path](#path)-specific needs, since they are not as easy to share or maintain. Potential uses for Script Modules are setting up file structure or downloading scripts (see [security advisories](Home#security-advisory)). 
 
 Script Modules' source script is ran when they are "collected" (the step where a Git Module would be cloned), and then their `init` scripts are called once all Modules have been collected (in dependency order).
 
