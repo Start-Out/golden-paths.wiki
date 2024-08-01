@@ -16,3 +16,8 @@ startout-paths postgresql-express-react my-new-webapp
 ```
 
 After following the interactive process, the [Path](Concepts#path)'s [Starterfile](Concepts#starterfile) will be parsed and executed, then you're ready to start developing your shiny new webapp!
+
+### Security Advisory
+
+> [!WARNING]
+> Never execute code that you don't understand! With Golden Paths, simplicity comes at the cost of relatively unmonitored code execution. **Always be sure that you know what scripts are being executed on your computer!** Only use [Path](Concepts#path)s from authors that you trust!
