@@ -9,7 +9,7 @@ npm install startout-paths
 Once the CLI is installed, you'll need to find the [Path](Concepts#path) that you want to use (see 🟡[this list for all the Paths officially supported by StartOut!](https://github.com/Start-Out/golden-paths#startout-supported-paths-official)). As an example, if you're interested in building a webapp, you might use the `postgresql-express-react` [Path](Concepts#path) like so:
 
 > [!NOTE]
-> See ❌[further documentation]() for more complex use of `startout-paths`
+> See [further documentation](CLI#startout-paths) for more complex use of `startout-paths`
 
 ```shell
 startout-paths postgresql-express-react my-new-webapp
