@@ -1,21 +1,6 @@
 # startout-paths
 
 ```
- Usage: startout-starter [OPTIONS] [STARTERFILE_PATH]
-
- Perform all automatic set up steps defined in a Starterfile
-
-┌─ Arguments ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   starterfile_path      [STARTERFILE_PATH]  Startfile to use [default: Starterfile.yaml]                                                                       │
-└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-┌─ Options ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ --install-completion          Install completion for the current shell.                                                                                        │
-│ --show-completion             Show completion for the current shell, to copy it or customize the installation.                                                 │
-│ --help                        Show this message and exit.                                                                                                      │
-└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-
-PS C:\> startout-paths --help
-
  Usage: startout-paths [OPTIONS] TEMPLATE NEW_REPO_NAME [NEW_REPO_OWNER]
 
 ┌─ Arguments ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -48,5 +33,4 @@ PS C:\> startout-paths --help
 │ --show-completion             Show completion for the current shell, to copy it or customize the installation.                                                 │
 │ --help                        Show this message and exit.                                                                                                      │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-
 ```
