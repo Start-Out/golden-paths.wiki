@@ -2,13 +2,23 @@
 
 Tools (one of the things that make up a [Path](#path)) are things like package managers, programs, and other things that are generally installed as-is for use during development (e.g. NodeJS, ImageMagick, GIMP). Tools are strictly installed before [Module](#module)s, logically making all [Module](#module)s dependent upon each Tool. Tools are defined with:
 
-- Scripts (required)
+- `scripts` (required)
   - `check`: Checks if the tool is already installed, skipping the installation step
   - `install`: Installs the tool if it is not already installed
   - `uninstall`: Used to undo any installations in the case of some kind of failure
   - Scripts may be defined for specific platforms (only Windows, MacOS, and Linux supported) or any platform.
+- `mode` (optional)
+  - `install` (default): This default is implied when no `mode` is defined. The Tool will be installed as usual
+  - `optional`: The CLI will prompt the user whether of not to install the Tool
+  - `as_alt`: The Tool will be only be installed if another Tool that names it as an `alt` fails to install
 - `depends_on` (optional)
- - This allows Tools to be dependent on each other, as in the case where one Tool may be used to install another or one Tool extends another.
+  - This allows Tools to be dependent on each other, as in the case where one Tool may be used to install another or one Tool extends another.
+- `alt` (optional)
+  - If this Tool fails to install, the Tool defined in `alt` will be scheduled for installation
+
+#### Failure to Install
+
+If a Tool fails to install when a [Starterfile](#Starterfile) spins up, all Tools that were successfully installed by the CLI will have their uninstall scripts run. A Tool for which its check script passes will NOT have its uninstall script run. This should prevent pre-existing Tools from being rolled back erroneously.
 
 ### Module
 
