@@ -1,6 +1,6 @@
 ### Tool
 
-Tools (one of the things that make up a [Path](#path)) are things like package managers, programs, and other things that are generally installed as-is for use during development (e.g. NodeJS, ImageMagick, GIMP). Tools are strictly installed before [Module](#module)s, logically making all [Module](#module)s dependent upon each Tool. Tools are defined with:
+Tools (one of the things that make up a [Path](#path)) are things like package managers, programs, and other things that are generally installed as-is for use during development (e.g. NodeJS, ImageMagick, GIMP). Tools are strictly installed before [Modules](#module), logically making all [Modules](#module) dependent upon each Tool. Tools are defined with:
 
 - `scripts` (required)
   - `check`: Checks if the tool is already installed, skipping the installation step
@@ -41,7 +41,7 @@ Modules (one of the things that make up a [Path](#path)) are usually frameworks 
 
 #### Git Module
 
-Commonly, Modules will be defined as a [template repository on GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository). This approach is ideal for reusing Modules across several different [Path](#path)s and allows [Path](#path) designers to get a better idea of the Module before using it. 
+Commonly, Modules will be defined as a [template repository on GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository). This approach is ideal for reusing Modules across several different [Paths](#path) and allows [Path](#path) designers to get a better idea of the Module before using it. 
 
 Git Modules are cloned to the working directory (INSIDE the local repo created by calling `startout-paths`) and then their `init` scripts are called once all Modules have been collected (in dependency order).
 
@@ -53,12 +53,12 @@ Script Modules' source script is ran when they are "collected" (the step where a
 
 ### Path
 
-Paths are composed of [Module](#module)s and [Tool](#tool)s. They are sometimes referred to as "hypertemplates," "platform templates," or similar language. A Path will nearly always exist as a GitHub repository, because it includes not only code but also CI/CD pipelines, environments, and project management tools.
+Paths are composed of [Modules](#module) and [Tools](#tool). They are sometimes referred to as "hypertemplates," "platform templates," or similar language. A Path will nearly always exist as a GitHub repository, because it includes not only code but also CI/CD pipelines, environments, and project management tools.
 
-Though it is best practices for the static repository to resemble the end result of opening a Path, the Path's repository may not exactly reflect the end result. This is because the [Starterfile](#starterfile) at its top-level has the big job of collecting and installing all of its [Tool](#tool)s and [Module](#module)s (in that order) when the Path is opened. Some file structure may be in place, though it is possible that there is some "pruning" (deleting directories/files that will be replaced by the Starterfile) that may happen.
+Though it is best practices for the static repository to resemble the end result of opening a Path, the Path's repository may not exactly reflect the end result. This is because the [Starterfile](#starterfile) at its top-level has the big job of collecting and installing all of its [Tool](#tools) and [Modules](#module) (in that order) when the Path is opened. Some file structure may be in place, though it is possible that there is some "pruning" (deleting directories/files that will be replaced by the Starterfile) that may happen.
 
 > [!NOTE]
-> In order for the CLI to recognize a template repository as a Path, it should contain a `[Starterfile](#starterfile).yaml` at the top-level and the [custom property](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization) "Golden-Paths" set to "Path" (case sensitive).
+> In order for the CLI to recognize a template repository as a Path, it should contain a [Starterfile](#starterfile).yaml at the top-level and the [custom property](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization) "Golden-Paths" set to "Path" (case sensitive).
 
 ### Starterfile.yaml
 
