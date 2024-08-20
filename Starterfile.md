@@ -40,7 +40,7 @@ modules:
       init: cd ./postgres && git-bash ./setup_postgresql.sh
       destroy: rm -rf ./postgres
   express:
-    depends_on:  #...or multiple (though in this case, logically it could be reduced to just one)
+    depends_on:  # ...or multiple (though in this case, logically it could be reduced to just one)
       - postgresql
       - random
     dest: express
@@ -64,4 +64,12 @@ modules:
     scripts:
       init: echo "I have begun! And I say ${WORDS_OF_WISDOM}"
       destroy: echo "I am going!"
+
+env_replace:  # OPTIONAL - Each of these files will have environment variable replacement performed after the Path is fully opened
+  - a.txt
+  - b.txt
+
+env_dump:  # OPTIONAL - After the Path is fully opened, all new environment variables will be dumped to the specified file.
+  target: final.env 
+  mode: a  # May be a (for append) or w (for overwrite)
 ```
