@@ -3,7 +3,7 @@
 Golden Paths are templates for platforms, you use them to get together commonly used frameworks and tools and do away with the busy work of plugging things in. StartOut offers a helpful CLI for collecting and building these templates directly from the command line! To get started, use your favorite Python package manager to install `startout-paths`:
 
 ```shell
-npm install startout-paths
+pip install startout-paths
 ```
 
 Once the CLI is installed, you'll need to find the [Path](Concepts#path) that you want to use (see 🟡[this list for all the Paths officially supported by StartOut!](https://github.com/Start-Out/golden-paths#startout-supported-paths-official)). As an example, if you're interested in building a webapp, you might use the `postgresql-express-react` [Path](Concepts#path) like so:
